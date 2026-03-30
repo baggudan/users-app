@@ -1,0 +1,29 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+    <mat-form-field>
+        <mat-label>Имя</mat-label>
+        <input matInput type="text" formControlName="name">
+        <mat-error *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">Введите имя</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Фамилия</mat-label>
+        <input matInput type="text" formControlName="surname">
+        <mat-error *ngIf="userForm.get('surname')?.invalid && userForm.get('surname')?.touched">Введите фамилию</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Отчество</mat-label>
+        <input matInput type="text" formControlName="patronymic">
+        <mat-error *ngIf="userForm.get('patronymic')?.invalid && userForm.get('patronymic')?.touched">Введите отчество</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput type="text" formControlName="email">
+        <mat-error *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">Введите корректный email</mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button type="submit" color="primary" [disabled]="userForm.invalid">Добавить</button>
+
+</form>
